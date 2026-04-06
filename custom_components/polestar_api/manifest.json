@@ -11,8 +11,11 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/pypolestar/polestar_api/issues",
   "requirements": [
-    "pypolestar==1.10.0",
+    "pypolestar @ git+https://github.com/pypolestar/pypolestar.git@feat/grpcsupport",
     "gql[httpx]>=3.5.0",
+    "grpcio>=1.60.0",
+    "grpcio-tools>=1.60.0",
+    "protobuf>=4.25.0",
     "homeassistant>=2025.3.0"
   ],
   "version": "1.21.0"

@@ -123,6 +123,39 @@
       "polestar_registration_number": {
         "name": "Registration Number"
       },
+      "polestar_grpc_charger_connection_status": {
+        "name": "Charger Connection Status (gRPC)"
+      },
+      "polestar_grpc_charging_status": {
+        "name": "Charging Status (gRPC)"
+      },
+      "polestar_grpc_battery_charge_level": {
+        "name": "Battery Charge Level (gRPC)"
+      },
+      "polestar_grpc_estimated_range": {
+        "name": "Range (gRPC)"
+      },
+      "polestar_grpc_charging_power": {
+        "name": "Charging Power (gRPC)"
+      },
+      "polestar_grpc_charging_current": {
+        "name": "Charging Current (gRPC)"
+      },
+      "polestar_grpc_charging_voltage": {
+        "name": "Charging Voltage"
+      },
+      "polestar_grpc_charging_type": {
+        "name": "Charging Type"
+      },
+      "polestar_grpc_estimated_charging_time_to_full": {
+        "name": "Charging Time (gRPC)"
+      },
+      "polestar_grpc_target_soc": {
+        "name": "Charge Target Level"
+      },
+      "polestar_grpc_target_soc_setting_type": {
+        "name": "Charge Target Setting Type"
+      },
       "polestar_service_warning": {
         "name": "Service Warning"
       },

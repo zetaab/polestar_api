@@ -16,6 +16,7 @@ from homeassistant.const import (
     PERCENTAGE,
     EntityCategory,
     UnitOfElectricCurrent,
+    UnitOfElectricPotential,
     UnitOfEnergyDistance,
     UnitOfLength,
     UnitOfPower,
@@ -302,6 +303,102 @@ HEALTH_ENTITY_DESCRIPTIONS: Final[tuple[PolestarSensorDescription, ...]] = (
     ),
 )
 
+GRPC_BATTERY_ENTITY_DESCRIPTIONS: Final[tuple[PolestarSensorDescription, ...]] = (
+    PolestarSensorDescription(
+        key="grpc_charger_connection_status",
+        icon="mdi:ev-plug-type2",
+        native_unit_of_measurement=None,
+        data_source=PolestarEntityDataSource.GRPC_BATTERY,
+        data_state_attribute="charger_connection_status",
+    ),
+    PolestarSensorDescription(
+        key="grpc_charging_status",
+        icon="mdi:ev-station",
+        native_unit_of_measurement=None,
+        data_source=PolestarEntityDataSource.GRPC_BATTERY,
+        data_state_attribute="charging_status",
+    ),
+    PolestarSensorDescription(
+        key="grpc_battery_charge_level",
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        device_class=SensorDeviceClass.BATTERY,
+        data_source=PolestarEntityDataSource.GRPC_BATTERY,
+        data_state_attribute="battery_charge_level_percentage",
+    ),
+    PolestarSensorDescription(
+        key="grpc_estimated_range",
+        icon="mdi:map-marker-distance",
+        native_unit_of_measurement=UnitOfLength.KILOMETERS,
+        state_class=SensorStateClass.MEASUREMENT,
+        device_class=SensorDeviceClass.DISTANCE,
+        data_source=PolestarEntityDataSource.GRPC_BATTERY,
+        data_state_attribute="estimated_distance_to_empty_km",
+    ),
+    PolestarSensorDescription(
+        key="grpc_charging_power",
+        icon="mdi:lightning-bolt",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        suggested_display_precision=0,
+        state_class=SensorStateClass.MEASUREMENT,
+        device_class=SensorDeviceClass.POWER,
+        data_source=PolestarEntityDataSource.GRPC_BATTERY,
+        data_state_attribute="charging_power_watts",
+    ),
+    PolestarSensorDescription(
+        key="grpc_charging_current",
+        icon="mdi:current-ac",
+        native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+        suggested_display_precision=0,
+        state_class=SensorStateClass.MEASUREMENT,
+        device_class=SensorDeviceClass.CURRENT,
+        data_source=PolestarEntityDataSource.GRPC_BATTERY,
+        data_state_attribute="charging_current_amps",
+    ),
+    PolestarSensorDescription(
+        key="grpc_charging_voltage",
+        icon="mdi:sine-wave",
+        native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        suggested_display_precision=0,
+        state_class=SensorStateClass.MEASUREMENT,
+        device_class=SensorDeviceClass.VOLTAGE,
+        data_source=PolestarEntityDataSource.GRPC_BATTERY,
+        data_state_attribute="charging_voltage_volts",
+    ),
+    PolestarSensorDescription(
+        key="grpc_charging_type",
+        icon="mdi:ev-plug-type2",
+        native_unit_of_measurement=None,
+        data_source=PolestarEntityDataSource.GRPC_BATTERY,
+        data_state_attribute="charging_type",
+    ),
+    PolestarSensorDescription(
+        key="grpc_estimated_charging_time_to_full",
+        icon="mdi:battery-clock",
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        data_source=PolestarEntityDataSource.GRPC_BATTERY,
+        data_state_attribute="estimated_charging_time_to_full_minutes",
+    ),
+)
+
+GRPC_TARGET_SOC_ENTITY_DESCRIPTIONS: Final[tuple[PolestarSensorDescription, ...]] = (
+    PolestarSensorDescription(
+        key="grpc_target_soc",
+        icon="mdi:battery-charging-100",
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        data_source=PolestarEntityDataSource.GRPC_TARGET_SOC,
+        data_state_attribute="battery_charge_target_level",
+    ),
+    PolestarSensorDescription(
+        key="grpc_target_soc_setting_type",
+        icon="mdi:cog",
+        native_unit_of_measurement=None,
+        data_source=PolestarEntityDataSource.GRPC_TARGET_SOC,
+        data_state_attribute="charge_target_level_setting_type",
+    ),
+)
+
 API_ENTITY_DESCRIPTIONS: Final[tuple[PolestarSensorDescription, ...]] = (
     PolestarSensorDescription(
         key="api_status_code_data",
@@ -331,6 +428,8 @@ ENTITY_DESCRIPTIONS: Final[tuple[PolestarSensorDescription, ...]] = (
     *ODOMETER_ENTITY_DESCRIPTIONS,
     *BATTERY_ENTITY_DESCRIPTIONS,
     *HEALTH_ENTITY_DESCRIPTIONS,
+    *GRPC_BATTERY_ENTITY_DESCRIPTIONS,
+    *GRPC_TARGET_SOC_ENTITY_DESCRIPTIONS,
     *API_ENTITY_DESCRIPTIONS,
 )
 
